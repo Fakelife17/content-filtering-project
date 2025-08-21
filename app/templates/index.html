@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Penyaringan Konten</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        #trafficData {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #2d6a4f;
+        }
+
+        #deviceList {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        #deviceList ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        #deviceList li {
+            padding: 5px;
+            border-bottom: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <h1>Dashboard Penyaringan Konten</h1>
+
+    <h3>Status Trafik:</h3>
+    <div id="trafficData">Menunggu data...</div>
+
+    <h3>Perangkat yang Terhubung:</h3>
+    <div id="deviceList">
+        <ul id="deviceListUl"></ul>
+    </div>
+
+    <script type="text/javascript">
+        var socket = io.connect('http://' + document.domain + ':' + location.port);
+
+        socket.on('update_devices', function(data) {
+            console.log("Data perangkat diterima: ", data);
+            var deviceList = document.getElementById("deviceListUl");
+            deviceList.innerHTML = '';  // Bersihkan daftar perangkat sebelumnya
+
+            if (data.devices && data.devices.length > 0) {
+                data.devices.forEach(function(device) {
+                    var listItem = document.createElement("li");
+                    listItem.textContent = `IP Address: ${device.ip} - MAC Address: ${device.mac}`;
+                    deviceList.appendChild(listItem);
+                });
+            } else {
+                var noDeviceItem = document.createElement("li");
+                noDeviceItem.textContent = "Tidak ada perangkat terdeteksi.";
+                deviceList.appendChild(noDeviceItem);
+            }
+        });
+
+        socket.on('update_traffic', function(data) {
+            var trafficData = document.getElementById('trafficData');
+            if (data.traffic && data.traffic.length > 0) {
+                trafficData.innerHTML = "Trafik Situs: " + data.traffic.join("<br/>");
+            } else {
+                trafficData.innerHTML = "Tidak ada trafik yang tercatat.";
+            }
+        });
+    </script>
+</body>
+</html>

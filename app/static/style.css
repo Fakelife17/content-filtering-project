@@ -1,0 +1,26 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+#trafficData {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #2d6a4f;
+}
+
+#deviceList {
+    margin-top: 20px;
+    padding: 10px;
+    border: 1px solid #ddd;
+}
+
+#deviceList ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+#deviceList li {
+    padding: 5px;
+    border-bottom: 1px solid #ddd;
+}
